@@ -1,0 +1,80 @@
+/* Streak Display Styles */
+.streak-display {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    background: linear-gradient(135deg, rgba(255, 107, 0, 0.1) 0%, rgba(255, 69, 0, 0.1) 100%);
+    border: 2px solid rgba(255, 107, 0, 0.3);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.streak-display.active {
+    background: linear-gradient(135deg, rgba(255, 107, 0, 0.2) 0%, rgba(255, 69, 0, 0.2) 100%);
+    border-color: rgba(255, 107, 0, 0.5);
+}
+
+.streak-display.active:hover {
+    transform: scale(1.02);
+    box-shadow: 0 4px 16px rgba(255, 107, 0, 0.3);
+}
+
+.streak-icon {
+    font-size: 32px;
+    line-height: 1;
+    filter: grayscale(0.8);
+    transition: all 0.3s ease;
+}
+
+.streak-display.active .streak-icon {
+    filter: grayscale(0);
+}
+
+.streak-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.streak-count {
+    font-size: 18px;
+    font-weight: 700;
+    color: #ff6b00;
+    line-height: 1.2;
+}
+
+.streak-progress {
+    margin-top: 4px;
+}
+
+.progress-text {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.streak-qualified {
+    font-size: 12px;
+    color: #10b981;
+    font-weight: 600;
+    margin-top: 2px;
+}
+
+.skeleton-streak .streak-icon {
+    opacity: 0.3;
+}
+
+/* Progress bar (reuse from animations.css) */
+.streak-display .progress-bar {
+    height: 4px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.streak-display .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ff6b00, #ff4500);
+    transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
